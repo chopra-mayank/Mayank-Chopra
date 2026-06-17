@@ -1,0 +1,187 @@
+.section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 3;
+  background: radial-gradient(120% 90% at 80% 18%, #0c110e 0%, #080a09 55%, var(--term-desktop) 100%);
+  display: grid;
+  grid-template-columns: 32% 68%;
+  overflow: hidden;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ── Left column: avatar window ───────────────── */
+.photoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7rem 1.5rem 2.5rem 2.5rem;
+  overflow: visible;
+}
+.photoWrap { position: relative; width: 100%; flex: 1; max-height: 72vh; }
+.photoFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--term-line);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.photoImg { object-fit: cover; object-position: top center; filter: grayscale(1) brightness(0.7) contrast(1.15); }
+.photoFrame::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(200deg, transparent 42%, rgba(0, 255, 156, 0.2));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.photoFrame::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 2;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.18) 3px);
+  pointer-events: none;
+}
+
+/* signature → terminal path caption */
+.signature {
+  position: absolute;
+  bottom: 0.7rem;
+  right: 0.9rem;
+  z-index: 4;
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--term-green);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transform: none;
+  pointer-events: none;
+}
+.signature::before { content: '~/'; color: var(--term-faint); }
+
+.socials { display: flex; gap: 0.6rem; margin-top: 1rem; align-items: center; }
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 7px;
+  background: var(--term-panel);
+  border: 1px solid var(--term-line);
+  color: var(--term-muted);
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.socialLink:hover {
+  border-color: var(--term-green);
+  color: var(--term-green);
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(0, 255, 156, 0.18);
+}
+
+/* ── Right column ─────────────────────────────── */
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 4rem 4rem 3rem;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.whoLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--term-green);
+  margin: 0 0 0.7rem 0;
+  flex-shrink: 0;
+}
+.whoLabel::before { content: '$ whoami — '; color: var(--term-dim); text-transform: none; }
+
+.marqueeWrap {
+  overflow: hidden;
+  margin-bottom: 2rem;
+  flex-shrink: 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.marqueeTrack { display: flex; width: max-content; animation: marqueeScroll 22s linear infinite; }
+.marqueeItem {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--term-dim);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.marqueeDot { color: var(--term-green); font-size: 1rem; line-height: 1; margin: 0 0.4rem; }
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.bioWrap { overflow: hidden; }
+.bio {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(0.9rem, 1.25vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--term-text);
+  margin: 0;
+  width: 100%;
+}
+.typed   { color: var(--term-text); }
+.untyped { color: var(--term-faint); }
+.lastTyped { color: var(--term-bright); }
+.lastTyped::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--term-green);
+  margin-left: 2px;
+  margin-right: -6px;
+  vertical-align: text-bottom;
+  animation: blink 0.9s step-end infinite;
+}
+.cursor { display: none; }
+@keyframes blink {
+  0%, 50%      { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .content { justify-content: start; }
+  .section {
+    grid-template-columns: 1fr;
+    grid-template-rows: 58svh 1fr;
+    height: 100svh;
+    min-height: -webkit-fill-available;
+    overflow: hidden;
+  }
+  .photoCol { padding: 3.5rem 1rem 0.5rem; flex-direction: row; align-items: flex-end; gap: 0.75rem; overflow: visible; }
+  .photoWrap { flex: 1; max-height: 100%; align-self: stretch; height: 100%; }
+  .socials { flex-direction: column; margin-top: 0; gap: 0.4rem; }
+  .socialLink { width: 2rem; height: 2rem; font-size: 0.95rem; }
+  .content { padding: 1rem 1.25rem 0.75rem; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .bio { font-size: clamp(0.74rem, 3vw, 0.95rem); }
+  .marqueeWrap { margin-bottom: 0.6rem; }
+  .whoLabel { font-size: 0.72rem; margin-bottom: 0.3rem; }
+  .signature { font-size: 0.8rem; bottom: 0.4rem; right: 0.5rem; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section { grid-template-columns: 36% 64%; }
+  .photoCol { padding: 5rem 1rem 2rem 1.5rem; }
+  .content { padding: 3rem 2rem 2rem; }
+  .bio { font-size: clamp(0.85rem, 1.4vw, 1.1rem); }
+}

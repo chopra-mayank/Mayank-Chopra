@@ -1,0 +1,229 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  overflow: hidden;
+  background: #070907;
+  color: #cfeede;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Faint terminal desktop grid */
+.desktopGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* OS window */
+.window {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  height: min(82vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: #0b0e0c;
+  border: 1px solid rgba(0, 255, 156, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 0 120px rgba(0, 255, 156, 0.06);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.18) 3px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Title bar */
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(0, 255, 156, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+  flex-shrink: 0;
+}
+.dots { display: flex; gap: 0.5rem; }
+.dot  { width: 12px; height: 12px; border-radius: 999px; }
+.dotR { background: #ff5f56; }
+.dotY { background: #ffbd2e; }
+.dotG { background: #27c93f; }
+.winTitle {
+  flex: 1;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #6b7d72;
+  letter-spacing: 0.04em;
+}
+.winClock { font-size: 0.74rem; color: #3a5c4a; min-width: 64px; text-align: right; }
+
+/* Body: terminal + render panel */
+.body { display: flex; flex: 1; min-height: 0; }
+
+.terminal {
+  flex: 1.15;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  font-size: clamp(0.8rem, 1vw, 0.92rem);
+  line-height: 1.75;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.line { white-space: pre-wrap; word-break: break-word; }
+.comment { color: #3a5c4a; font-style: italic; }
+.prompt  { color: #00ff9c; margin-right: 0.5rem; }
+.cmdText { color: #eafff5; }
+.outArrow { color: #4f6b5e; margin-right: 0.5rem; }
+.out      { color: #9fb6aa; }
+.ok       { color: #00ff9c; }
+
+.progress { color: #00ff9c; letter-spacing: 0.05em; }
+
+.cursorLine { margin-top: 0.4rem; display: flex; align-items: center; }
+.block {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  background: #00ff9c;
+  margin-left: 2px;
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+.hint { margin-top: 1.4rem; color: #4f6b5e; font-size: 0.78rem; }
+.kbd {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid rgba(0, 255, 156, 0.3);
+  border-radius: 5px;
+  color: #00ff9c;
+  background: rgba(0, 255, 156, 0.05);
+  font-size: 0.74rem;
+}
+
+/* Render panel */
+.renderPanel {
+  flex: 1;
+  position: relative;
+  border-left: 1px solid rgba(0, 255, 156, 0.12);
+  background: radial-gradient(circle at 50% 45%, rgba(0, 255, 156, 0.05), transparent 65%);
+  min-width: 0;
+}
+.ascii {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  line-height: 1;
+}
+.asciiOn { opacity: 1; }
+
+.renderCaption {
+  position: absolute;
+  left: 0;
+  bottom: 0.7rem;
+  width: 100%;
+  text-align: center;
+  font-size: 0.68rem;
+  color: #4f6b5e;
+  letter-spacing: 0.12em;
+}
+.renderScan {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ff9c, transparent);
+  opacity: 0.7;
+  animation: scan 1.6s linear infinite;
+}
+@keyframes scan { 0% { top: 8%; } 100% { top: 92%; } }
+
+/* Status bar */
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid rgba(0, 255, 156, 0.14);
+  background: rgba(0, 255, 156, 0.03);
+  font-size: 0.72rem;
+  color: #6b7d72;
+  flex-shrink: 0;
+}
+.stOnline { display: flex; align-items: center; gap: 0.5rem; color: #00ff9c; }
+.stDot { width: 7px; height: 7px; border-radius: 999px; background: #00ff9c; box-shadow: 0 0 8px #00ff9c; }
+.stName { letter-spacing: 0.18em; text-transform: uppercase; color: #9fb6aa; }
+.stRight { display: flex; align-items: center; gap: 0.6rem; }
+.scrollBtn {
+  background: none; border: none; cursor: pointer; color: #6b7d72;
+  font-family: inherit; font-size: 0.72rem; transition: color 0.25s ease;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.scrollBtn:hover { color: #00ff9c; }
+.scrollArrow { animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+/* ⌘K command palette */
+.paletteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+  background: rgba(3, 5, 4, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.palette {
+  width: min(560px, 92vw);
+  background: #0b0e0c;
+  border: 1px solid rgba(0, 255, 156, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 80px rgba(0, 255, 156, 0.08);
+  overflow: hidden;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.paletteInputRow { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1rem; border-bottom: 1px solid rgba(0, 255, 156, 0.14); }
+.palettePrompt { color: #00ff9c; }
+.paletteInput {
+  flex: 1; background: none; border: none; outline: none;
+  color: #eafff5; font-family: inherit; font-size: 0.92rem;
+}
+.paletteList { max-height: 280px; overflow-y: auto; padding: 0.4rem; }
+.paletteItem {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.8rem; border-radius: 8px; cursor: pointer; color: #9fb6aa;
+}
+.paletteItem:hover, .paletteActive { background: rgba(0, 255, 156, 0.1); color: #eafff5; }
+.paletteHintText { color: #4f6b5e; font-size: 0.74rem; }
+.paletteFoot { padding: 0.5rem 1rem; border-top: 1px solid rgba(0, 255, 156, 0.14); color: #4f6b5e; font-size: 0.7rem; display: flex; gap: 1rem; }
+
+@media (max-width: 767px) {
+  .window { height: min(86vh, 720px); }
+  .body { flex-direction: column; }
+  .renderPanel { border-left: none; border-top: 1px solid rgba(0, 255, 156, 0.12); height: 38%; flex: none; }
+  .terminal { flex: 1; }
+  .winTitle { font-size: 0.66rem; }
+}

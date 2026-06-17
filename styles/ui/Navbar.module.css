@@ -1,0 +1,145 @@
+/* ── Dev OS top menu bar ───────────────────────────────── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 1.1rem;
+  background: rgba(7, 9, 7, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--term-line);
+  color: var(--term-muted);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.time {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--term-faint);
+  white-space: nowrap;
+}
+.time::before {
+  content: '● ';
+  color: var(--term-green);
+}
+
+.navMenu { color: var(--term-muted); }
+
+.navLink {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  cursor: pointer;
+  color: var(--term-muted);
+  transition: color 0.2s;
+}
+.navLink::before { content: '~/'; color: var(--term-faint); }
+.navLink:hover { color: var(--term-green); }
+
+.emailBtn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--term-green);
+  border: 1px solid var(--term-line-strong);
+  border-radius: 6px !important;
+  font-family: var(--font-geist-mono), monospace !important;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.emailBtn::before { content: '$ '; opacity: 0.7; }
+.emailBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--term-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s ease;
+  z-index: -1;
+}
+.emailBtn:hover { color: #04130d; }
+.emailBtn:hover::after { transform: scaleX(1); }
+
+/* Dark-section mode: everything is already dark — keep identical */
+.darkMode { color: var(--term-muted); }
+.darkMode .navLink { color: var(--term-muted); }
+.darkMode .emailBtn { color: var(--term-green); border-color: var(--term-line-strong); }
+
+/* Over the hero terminal window: hide nav + clock to keep it clean */
+.introMode .time,
+.introMode .navMenu { opacity: 0; pointer-events: none; }
+
+@media (max-width: 767px) {
+  .header { padding: 0.5rem 0.9rem; }
+  .time { display: none; }
+  .navMenu { display: none; }
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--term-green);
+  padding: 0.25rem;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .hamburger { display: flex; }
+  .emailBtn { display: none; }
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 5, 0.98);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.mobileNavLink {
+  background: none;
+  border: none;
+  color: var(--term-text);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.2s;
+  font-family: var(--font-geist-mono), monospace;
+}
+.mobileNavLink::before { content: '~/'; color: var(--term-faint); }
+.mobileNavLink:hover { color: var(--term-green); }
+
+.mobileMailLink {
+  font-size: 0.8rem;
+  color: var(--term-dim);
+  text-decoration: none;
+  margin-top: 1rem;
+  letter-spacing: 0.06em;
+  font-family: var(--font-geist-mono), monospace;
+  transition: color 0.2s;
+}
+.mobileMailLink::before { content: '$ '; color: var(--term-green); }
+.mobileMailLink:hover { color: var(--term-green); }

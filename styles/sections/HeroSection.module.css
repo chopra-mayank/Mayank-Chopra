@@ -1,0 +1,268 @@
+/* ─── Section ───────────────────────────────────────────── */
+.section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 2;
+  background:
+    linear-gradient(rgba(0, 255, 156, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.035) 1px, transparent 1px),
+    radial-gradient(120% 90% at 18% 30%, #0c110e 0%, #080a09 55%, var(--term-desktop) 100%);
+  background-size: 42px 42px, 42px 42px, 100% 100%;
+  overflow: hidden;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ─── Photo (green-tinted monitor feed) ─────────────────── */
+.photo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 52%;
+  z-index: 1;
+  border-left: 1px solid var(--term-line);
+}
+.photoImg {
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) brightness(0.72) contrast(1.15);
+}
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--term-desktop), transparent 35%),
+    linear-gradient(200deg, transparent 40%, rgba(0, 255, 156, 0.22));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, 0.18) 3px);
+  pointer-events: none;
+}
+
+/* ─── Social Sidebar ─────────────────────────────────────── */
+.socialSidebar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 2.75rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  border-right: 1px solid var(--term-line);
+  background: rgba(7, 9, 7, 0.4);
+}
+.socialLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--term-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.socialLink:hover { color: var(--term-green); }
+.socialLabel {
+  font-size: 0.46rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+}
+.scrollIndicator {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--term-faint);
+}
+.scrollText {
+  font-size: 0.44rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+}
+
+/* ─── Left Content Column ────────────────────────────────── */
+.content {
+  position: absolute;
+  left: 4.5rem;
+  top: 16vh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3.4rem;
+  cursor: default;
+  --hero-name-size: clamp(3.4rem, 7.5vw, 8rem);
+}
+
+.greeting { display: flex; flex-direction: column; gap: 0.2rem; }
+.greetText {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  color: var(--term-faint);
+  letter-spacing: 0.04em;
+}
+.greetText::before { content: '// '; }
+.roleText {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--term-green);
+  letter-spacing: 0.04em;
+}
+.roleText::before { content: '$ '; color: var(--term-dim); }
+
+/* ─── Name Block ─────────────────────────────────────────── */
+.nameBlock { display: flex; flex-direction: column; line-height: 0.9; margin-top: 0.4rem; }
+.name {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: var(--hero-name-size);
+  font-weight: 800;
+  color: var(--term-bright);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  white-space: nowrap;
+  text-shadow: 0 0 40px rgba(0, 255, 156, 0.12);
+}
+
+/* ─── Tag Pills → terminal tags ─────────────────────────── */
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+.pill {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.74rem;
+  color: var(--term-muted);
+  background: rgba(0, 255, 156, 0.04);
+  border: 1px solid var(--term-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.pill::before { content: '['; color: var(--term-faint); margin-right: 0.35rem; }
+.pill::after  { content: ']'; color: var(--term-faint); margin-left: 0.35rem; }
+.pillDot { display: none; }
+
+/* ─── View Projects → terminal command ──────────────────── */
+.viewBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  color: var(--term-green);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 7px;
+  border: 1px solid var(--term-green);
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  align-self: flex-start;
+  letter-spacing: 0.03em;
+}
+.viewBtn::before { content: '$ ./'; opacity: 0.7; }
+.viewBtn:hover { background: var(--term-green); color: #04130d; box-shadow: 0 0 24px rgba(0, 255, 156, 0.25); }
+.viewBtn:focus-visible { outline: 2px solid var(--term-green); outline-offset: 3px; }
+
+/* ─── Stats Row → panels ────────────────────────────────── */
+.stats { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.2rem; }
+.statCard {
+  background: var(--term-panel);
+  border: 1px solid var(--term-line);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 6rem;
+}
+.statValue { font-family: var(--font-geist-mono), monospace; font-size: 1.05rem; font-weight: 700; color: var(--term-amber); line-height: 1.2; }
+.statLabel { font-size: 0.58rem; font-weight: 500; color: var(--term-dim); letter-spacing: 0.04em; text-transform: lowercase; line-height: 1.3; }
+
+/* ─── Cards Column → terminal panels ────────────────────── */
+.cardsCol {
+  position: absolute;
+  left: 48%;
+  top: 22vh;
+  width: clamp(210px, 19vw, 300px);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.taglineCard,
+.availCard {
+  background: rgba(11, 14, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--term-line);
+  border-radius: 9px;
+  padding: 1rem 1.15rem;
+  font-family: var(--font-geist-mono), monospace;
+}
+.taglineText { font-size: 0.84rem; font-weight: 500; color: var(--term-text); line-height: 1.5; margin-bottom: 0.5rem; }
+.taglineAccent { color: var(--term-green); }
+.freelanceNote { font-size: 0.68rem; color: var(--term-dim); line-height: 1.45; }
+.freelanceNote::before { content: '# '; color: var(--term-faint); }
+
+.availHeader { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.4rem; }
+.availDot { width: 8px; height: 8px; border-radius: 50%; background: var(--term-green); box-shadow: 0 0 8px var(--term-green); flex-shrink: 0; }
+.availStatus { font-size: 0.76rem; font-weight: 600; color: var(--term-bright); }
+.locationLine { font-size: 0.66rem; color: var(--term-muted); letter-spacing: 0.02em; line-height: 1.75; }
+.locationLine::before { content: '> '; color: var(--term-faint); }
+
+/* ─── Responsive: Mobile < 768px ────────────────────────── */
+@media (max-width: 767px) {
+  .section { height: 100svh; min-height: -webkit-fill-available; }
+  .socialSidebar { display: none; }
+  .cardsCol { display: none; }
+  .content {
+    left: 1.25rem;
+    top: 5rem;
+    gap: 1rem;
+    max-width: 64vw;
+    --hero-name-size: clamp(2rem, 8.5vw, 3.5rem);
+  }
+  .name { white-space: normal; }
+  .photo { width: 70%; height: 70svh; top: auto; bottom: 0; right: 0; }
+  .stats { gap: 0.35rem; }
+  .statCard { padding: 0.4rem 0.7rem; min-width: 4.5rem; }
+  .statValue { font-size: 0.82rem; }
+  .statLabel { font-size: 0.52rem; }
+  .pills { gap: 0.35rem; margin-top: 0.4rem; }
+  .pill { font-size: 0.62rem; padding: 0.3rem 0.45rem; }
+  .viewBtn { font-size: 0.78rem; padding: 0.5rem 1rem; }
+}
+
+@media (max-width: 374px) {
+  .photo { width: 74%; height: 62svh; }
+  .content { top: 4.5rem; max-width: 66vw; }
+}
+
+/* ─── Responsive: Tablet 768–1023px ─────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .content { left: 3rem; top: 18vh; max-width: 44vw; --hero-name-size: clamp(2.6rem, 6.5vw, 5rem); }
+  .photo { width: 52%; }
+  .cardsCol { left: 42%; top: 22vh; width: clamp(175px, 18vw, 240px); }
+  .socialSidebar { width: 2.25rem; }
+  .name { white-space: normal; }
+}

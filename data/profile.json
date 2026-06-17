@@ -1,0 +1,147 @@
+{
+  "_note": "TEMPLATE PLACEHOLDER DATA — replace every value below with your own. See README.md for what each field controls. Two constraints: (1) keep exactly 2 projects — app/page.js derives TOTAL from the project count and the Navbar section indices assume 2 project slides; (2) keep the social labels (GitHub / LinkedIn / Medium / Instagram / YouTube) because icons are mapped by label.",
+  "name": {
+    "first": "Your",
+    "last": "Name",
+    "full": "Your Name"
+  },
+  "email": "you@example.com",
+  "tagline": "Crafting modern digital experiences with clean code and thoughtful design.",
+  "description": "A one- or two-line description of who you are and what you build. Shown in the footer and used for SEO meta tags.",
+  "roles": {
+    "short": "Your Role",
+    "detailed": "Your Specialization · Another Focus · One More"
+  },
+  "location": {
+    "based": "Your City, Country",
+    "availability": "Worldwide",
+    "timezone": "",
+    "timezoneLabel": "LOCAL TIME"
+  },
+  "available": true,
+  "bio": "Write a short professional bio here. Describe who you are, the kind of work you do, and the impact you create. This text reveals with a typewriter effect in the About section, so keep it to a few engaging sentences that capture your story.",
+  "stats": [
+    { "value": "0+", "label": "Years Experience" },
+    { "value": "0+", "label": "Projects Completed" },
+    { "value": "0",  "label": "Companies" }
+  ],
+  "skills": [
+    "Your Skill",
+    "Another Skill",
+    "Problem Solver",
+    "Team Player",
+    "Skill Five",
+    "Skill Six",
+    "Skill Seven",
+    "Skill Eight",
+    "Skill Nine"
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "role": "Your Most Recent Role",
+      "company": "Company Name",
+      "companyShort": "COMPANY",
+      "type": "Full-time",
+      "location": "City, Country",
+      "period": "Mon Year",
+      "periodEnd": "Present",
+      "bullets": [
+        "Describe a key achievement with a measurable result (e.g. improved X by Y%).",
+        "Describe another responsibility or accomplishment from this role.",
+        "Add a third bullet highlighting impact, scale, or ownership."
+      ],
+      "desc": "A short summary of what you did in this role, shown on smaller layouts.",
+      "tech": ["Tech 1", "Tech 2", "Tech 3", "Tech 4"]
+    },
+    {
+      "id": 2,
+      "role": "Your Previous Role",
+      "company": "Company Name",
+      "companyShort": "COMPANY",
+      "type": "Full-time",
+      "location": "City, Country",
+      "period": "Mon Year",
+      "periodEnd": "Mon Year",
+      "bullets": [
+        "Describe a key achievement with a measurable result.",
+        "Describe another responsibility or accomplishment from this role.",
+        "Add a third bullet highlighting impact, scale, or ownership."
+      ],
+      "desc": "A short summary of what you did in this role, shown on smaller layouts.",
+      "tech": ["Tech 1", "Tech 2", "Tech 3"]
+    },
+    {
+      "id": 3,
+      "role": "An Earlier Role",
+      "company": "Company Name",
+      "companyShort": "COMPANY",
+      "type": "Full-time",
+      "location": "City, Country",
+      "period": "Mon Year",
+      "periodEnd": "Mon Year",
+      "bullets": [
+        "Describe a key achievement with a measurable result.",
+        "Describe another responsibility or accomplishment from this role.",
+        "Add a third bullet highlighting impact, scale, or ownership."
+      ],
+      "desc": "A short summary of what you did in this role, shown on smaller layouts.",
+      "tech": ["Tech 1", "Tech 2", "Tech 3"]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Project One",
+      "subtitle": "Short subtitle describing the project",
+      "type": "Web App",
+      "link": "#",
+      "image": "/assets/project-1.png",
+      "tech": ["Tech 1", "Tech 2", "Tech 3", "Tech 4"],
+      "desc": "A paragraph describing what this project is, the problem it solves, your role, and the impact it had. Replace the image at public/assets/project-1.png with a screenshot of your work."
+    },
+    {
+      "id": 2,
+      "title": "Project Two",
+      "subtitle": "Short subtitle describing the project",
+      "type": "Platform",
+      "link": "#",
+      "image": "/assets/project-2.png",
+      "tech": ["Tech 1", "Tech 2", "Tech 3"],
+      "desc": "A paragraph describing what this project is, the problem it solves, your role, and the impact it had. Replace the image at public/assets/project-2.png with a screenshot of your work."
+    }
+  ],
+  "publications": [
+    {
+      "id": 1,
+      "title": "Title of Your First Article or Talk",
+      "platform": "Medium",
+      "year": "2026",
+      "link": "#",
+      "desc": "A short description of what this article or publication covers and why it is worth reading."
+    },
+    {
+      "id": 2,
+      "title": "Title of Your Second Article or Talk",
+      "platform": "Medium",
+      "year": "2025",
+      "link": "#",
+      "desc": "A short description of what this article or publication covers and why it is worth reading."
+    },
+    {
+      "id": 3,
+      "title": "Title of Your Third Article or Talk",
+      "platform": "Dev.to",
+      "year": "2025",
+      "link": "#",
+      "desc": "A short description of what this article or publication covers and why it is worth reading."
+    }
+  ],
+  "socials": [
+    { "label": "GitHub",    "href": "#" },
+    { "label": "LinkedIn",  "href": "#" },
+    { "label": "Medium",    "href": "#" },
+    { "label": "Instagram", "href": "#" },
+    { "label": "YouTube",   "href": "#" }
+  ]
+}
